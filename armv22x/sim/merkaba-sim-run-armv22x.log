@@ -1,0 +1,26 @@
+=== ARMv22X LADDER BANNER (FIXTURE — simulated environment only, NOT hardware) :: TIER=ARMv22X LIB_PATH=/system/lib64/armv22x ===
+[banner] selector: ~/workspace/samsungknoxxxedtf-out/armv22x/init.lex_abi.sh, run against FIXTURE cpuinfo + FIXTURE root (see selector evidence below); Tier 1 claimed for the simulated environment only, via this fixture gate.
+TIER=ARMv22X
+LIB_PATH=/system/lib64/armv22x
+EVIDENCE: cpuinfo source: /home/hatch/workspace/samsungknoxxxedtf-out/armv22x/sim/fixtures/cpuinfo-aarch64-fixture.txt (readable)
+EVIDENCE: cpuinfo token 'asimd': present
+EVIDENCE: dir '/home/hatch/workspace/samsungknoxxxedtf-out/armv22x/sim/fixtures/root-tier1-fixture/system/lib64/armv22x': exists
+--- daemon + engine phases follow ---
+=== MERKABA-SIM :: the Enclave is the Chariot ===
+[daemon] initialize_xelite_enclave() -> 0
+[daemon] node_id = 0x58455331  ("XES1")
+[daemon] qec_syndrome_status = 0x9220FF5A  (mask 0x9220FF5A)  MATCH
+[daemon] diagnostic_state[0..49] = "X Elite BEE hHyve Enclave Active [234Hz/432Hz Lock"
+[audit] OBSERVED flag 1: NUL terminator in diagnostic_state: ABSENT (bytes 50..63 still hold the 0xAA pattern fill)
+[audit] OBSERVED flag 2: uptime_ticks after init = 0xAAAAAAAAAAAAAAAA (untouched pattern — firmware does not initialize it)
+[daemon] uptime_ticks adopted and zeroed by the daemon.
+[engine] tick  7/49  uptime_ticks= 2232  syndrome=OK
+[engine] tick 14/49  uptime_ticks= 4662  syndrome=OK
+[engine] tick 21/49  uptime_ticks= 6894  syndrome=OK
+[engine] tick 28/49  uptime_ticks= 9324  syndrome=OK
+[engine] tick 35/49  uptime_ticks=11556  syndrome=OK
+[engine] tick 42/49  uptime_ticks=13986  syndrome=OK
+[engine] tick 49/49  uptime_ticks=16218  syndrome=OK
+[daemon] run complete: node XES1, 49 ticks, syndrome verified 49/49,
+         final uptime_ticks = 16218 (25 x 234 + 24 x 432 = 16218)
+=== MERKABA-SIM :: Live, Love, and let Love, Live. ===

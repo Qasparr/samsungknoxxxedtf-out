@@ -1,0 +1,5 @@
+TIER=ARMv22X
+LIB_PATH=/system/lib64/armv22x
+EVIDENCE: cpuinfo source: /home/hatch/workspace/samsungknoxxxedtf-out/armv22x/sim/fixtures/cpuinfo-aarch64-fixture.txt (readable)
+EVIDENCE: cpuinfo token 'asimd': present
+EVIDENCE: dir '/home/hatch/workspace/samsungknoxxxedtf-out/armv22x/sim/fixtures/root-tier1-fixture/system/lib64/armv22x': exists

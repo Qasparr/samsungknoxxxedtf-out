@@ -1,0 +1,131 @@
+#!/usr/bin/env bash
+################################################################################
+# run_tests.sh — BATTERY for init.lex_abi.sh (lighter annotation, same house)
+#
+#   "Do what thou wilt shall be the whole of the Law." — Liber AL I:40
+#
+# Doctrine date: dies Martis, Moon 10 / Day 5, Anno V:xii e.n.
+#   (2026-12-01 e.v. as cross-reference only)
+# 93
+# Authorship attributed exclusively to Johnathan 'Qasparr' Monroe, ARR,
+# All Rights Reserved, Without Prejudice.
+# Method: Scientific Illuminism.
+#
+# MECHANISM: every case runs the REAL selector against fixture cpuinfo
+#   files and fixture root trees under fixtures/ — pure bash, no qemu, no
+#   ARM hardware, so the battery runs green (or red) on this x86 host.
+# DOCTRINE: a case passes only on the FULL claim — expected tier AND
+#   expected lib path AND expected exit code — never on the tier alone,
+#   because a right tier reached by a wrong road is a wrong selector.
+#   Each case prints PASS or FAIL with its number and name; the battery
+#   prints a total count and exits non-zero if any case failed.
+#
+#   93 — Live, Love, and let Love, Live.
+################################################################################
+
+set -u
+
+# MECHANISM: paths resolve from THIS script's own directory, so the
+#   battery can be invoked from any working directory and still weigh the
+#   fixtures that live beside it.
+TESTS_DIR="$(cd "$(dirname "$0")" && pwd)"
+SELECTOR="$(cd "$TESTS_DIR/.." && pwd)/init.lex_abi.sh"
+FIX="$TESTS_DIR/fixtures"
+
+PASS_COUNT=0
+FAIL_COUNT=0
+
+# MECHANISM: report VERDICT CASE-NAME — one line per case, counters kept
+#   here so no case body can forget to count itself.
+report() {
+    if [ "$1" = "PASS" ]; then PASS_COUNT=$((PASS_COUNT + 1)); else FAIL_COUNT=$((FAIL_COUNT + 1)); fi
+    printf '%s: %s\n' "$1" "$2"
+}
+
+# MECHANISM: run_selector CPUINFO ROOT [NO_FLOOR] — runs the selector with
+#   the testability env overrides, captures combined output in OUT and the
+#   exit code in RC. NO_FLOOR, when given as "1", sets the test hook.
+run_selector() {
+    if [ "${3:-0}" = "1" ]; then
+        OUT="$(LEX_ABI_CPUINFO="$1" LEX_ABI_ROOT="$2" LEX_ABI_NO_FLOOR=1 bash "$SELECTOR" 2>&1)"
+        RC=$?
+    else
+        OUT="$(LEX_ABI_CPUINFO="$1" LEX_ABI_ROOT="$2" bash "$SELECTOR" 2>&1)"
+        RC=$?
+    fi
+}
+
+# MECHANISM: expect_tier CASE-NAME EXPECTED-TIER EXPECTED-LIB — the shared
+#   assertion for every seating case: exit 0, exact TIER line, exact
+#   LIB_PATH line, and at least one EVIDENCE line (a verdict without
+#   evidence fails even when the verdict is right — the selector's own
+#   doctrine, enforced by its own battery).
+expect_tier() {
+    if [ "$RC" -eq 0 ] \
+        && printf '%s\n' "$OUT" | grep -qx "TIER=$2" \
+        && printf '%s\n' "$OUT" | grep -qx "LIB_PATH=$3" \
+        && printf '%s\n' "$OUT" | grep -q '^EVIDENCE: '; then
+        report PASS "$1"
+    else
+        report FAIL "$1 (rc=$RC; wanted TIER=$2 LIB_PATH=$3)"
+        printf '%s\n' "$OUT" | sed 's/^/    | /'
+    fi
+}
+
+# --- Case 1: Tier 1 pass — asimd present AND armv22x dir present -------------
+run_selector "$FIX/cpuinfo-v22x.txt" "$FIX/root-tier1"
+expect_tier "case 1: Tier 1 pass (asimd + armv22x dir) -> ARMv22X" "ARMv22X" "/system/lib64/armv22x"
+
+# --- Case 2: asimd present, armv22x dir MISSING -> fall through to Tier 2 ----
+# DOCTRINE: the founder's gate is a conjunction; one witness alone seats
+#   nothing. The v9 flags in this fixture carry it to the correct lower
+#   tier, ARMv9X — not to the floor, and never to ARMv22X.
+run_selector "$FIX/cpuinfo-v22x.txt" "$FIX/root-no-v22x"
+expect_tier "case 2: asimd without armv22x dir -> falls to ARMv9X" "ARMv9X" "/system/lib64/armv9x"
+
+# --- Case 3: armv22x dir present, asimd ABSENT -> fall through to Tier 2 -----
+# DOCTRINE: the mirror of case 2 — installed goods without the chip's
+#   testimony seat nothing at Tier 1 either.
+run_selector "$FIX/cpuinfo-no-asimd.txt" "$FIX/root-tier1"
+expect_tier "case 3: armv22x dir without asimd -> falls to ARMv9X" "ARMv9X" "/system/lib64/armv9x"
+
+# --- Case 4: Tier 2 — v9 flags + armv9x dir, no armv22x dir ------------------
+run_selector "$FIX/cpuinfo-v9.txt" "$FIX/root-v9"
+expect_tier "case 4: Tier 2 pass (v9 flags + armv9x dir) -> ARMv9X" "ARMv9X" "/system/lib64/armv9x"
+
+# --- Case 5: Tier 3 — asimd/fp only + armv8x dir ------------------------------
+run_selector "$FIX/cpuinfo-v8.txt" "$FIX/root-v8"
+expect_tier "case 5: Tier 3 pass (asimd/fp only + armv8x dir) -> ARMv8X" "ARMv8X" "/system/lib64/armv8x"
+
+# --- Case 6: the floor — bare cpuinfo, no lib dirs at all ---------------------
+run_selector "$FIX/cpuinfo-bare.txt" "$FIX/root-bare"
+expect_tier "case 6: armeabi floor (bare cpuinfo, no dirs) -> armeabi" "armeabi" "/system/lib/armeabi"
+
+# --- Case 7: no-fit refusal — floor disabled by the test hook -----------------
+# MECHANISM: asserts BOTH halves of the refusal contract: non-zero exit
+#   AND the named refusal string, byte-for-byte.
+run_selector "$FIX/cpuinfo-bare.txt" "$FIX/root-bare" 1
+if [ "$RC" -ne 0 ] && printf '%s\n' "$OUT" | grep -qF "REFUSAL: NO TIER FITS — ladder exhausted"; then
+    report PASS "case 7: no-fit refusal (floor disabled) -> non-zero + named refusal"
+else
+    report FAIL "case 7: no-fit refusal (rc=$RC; wanted non-zero + named refusal)"
+    printf '%s\n' "$OUT" | sed 's/^/    | /'
+fi
+
+# --- Case 8: ladder-order self-check ------------------------------------------
+# MECHANISM: extract the selector's cascade in file order — the lines
+#   TIER_NAME="<tier>" are the seating assignments, one per tier, in walk
+#   order — and compare the sequence to the doctrine's ladder. If a future
+#   edit reorders the cascade, this case turns red before the reordered
+#   selector can seat a wrong tier in silence.
+ORDER="$(grep -E 'TIER_NAME="[A-Za-z]' "$SELECTOR" | sed 's/.*TIER_NAME="//; s/".*//' | paste -sd, -)"
+if [ "$ORDER" = "ARMv22X,ARMv9X,ARMv8X,armeabi" ]; then
+    report PASS "case 8: ladder order = ARMv22X, ARMv9X, ARMv8X, armeabi"
+else
+    report FAIL "case 8: ladder order (got: $ORDER)"
+fi
+
+# --- Total ---------------------------------------------------------------------
+TOTAL=$((PASS_COUNT + FAIL_COUNT))
+printf 'TOTAL: %d/%d passed, %d failed\n' "$PASS_COUNT" "$TOTAL" "$FAIL_COUNT"
+[ "$FAIL_COUNT" -eq 0 ]
