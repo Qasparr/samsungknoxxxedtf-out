@@ -1,0 +1,5 @@
+processor	: 0
+BogoMIPS	: 38.40
+Features	: fp evtstrm aes pmull sha1 sha2 crc32
+CPU implementer	: 0x41
+CPU architecture: 8

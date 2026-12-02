@@ -255,9 +255,11 @@ if [ -z "$TIER_NAME" ]; then
     note_token "i8mm" && V9_HIT=0
     note_token "bf16" && V9_HIT=0
     note_token "sme"  && V9_HIT=0
-    # MECHANISM: V9_ANY carries the §2(a) verdict into §3, which must know
-    #   whether ANY v9 flag flew — its own gate is defined against that
-    #   fact. 0 means "at least one v9 token present".
+    # MECHANISM: V9_ANY records the §2(a) verdict — 0 means "at least one
+    #   v9 token present". Under derivation v1 it fed §3's gate; under
+    #   derivation v2 (see §3) it is evidence only, kept weighed and
+    #   ledgered so the record shows the v9 testimony even when the
+    #   descent to Tier 3 is what the ladder lawfully binds.
     V9_ANY="$V9_HIT"
     GATE_DIR=0; note_dir "/system/lib64/armv9x" || GATE_DIR=1
     if [ "$V9_HIT" -eq 0 ] && [ "$GATE_DIR" -eq 0 ]; then
@@ -274,28 +276,45 @@ fi
 ################################################################################
 # §3  TIER 3 — ARMv8X, THE BASELINE AARCH64 TIER  [DESK DERIVATION — MARKED]
 #
-# MECHANISM: the gate is a conjunction of three facts:
-#     (a) at least one of the baseline tokens {asimd, fp} is present, AND
-#     (b) NO v9-era token (the §2 set) is present, AND
+# DERIVATION v2 (2026-12-01, the ARMv22X v2 build — supersedes v1 below,
+#   marked, never vanished):
+# MECHANISM: the gate is a conjunction of exactly three facts:
+#     (a) the token "fp" is present, AND
+#     (b) the token "asimd" is present, AND
 #     (c) the directory <root>/system/lib64/armv8x exists.
-# DOCTRINE: likewise derived, and derived conservatively. (a) is the
-#   baseline's own testimony: fp (floating point) and asimd (Advanced
-#   SIMD) are the two witnesses every aarch64 part carries; either one
-#   swears the part is a real 64-bit ARM and not the floor below. (b) is
-#   the tier's honesty clause: a part WITH v9 flags whose armv9x directory
-#   is missing has already fallen through §2 on the directory's account —
-#   seating it here would silently re-brand v9 silicon as v8 stock. The
-#   desk's ruling: it falls to the floor instead, where the mis-match
-#   between chip and installed libraries stays visible in the evidence
-#   rather than being papered over by a plausible tier. (c) repeats the
-#   two-witness rule of §1: testimony plus installed goods, or no seat.
+#   There is NO v9-exclusion: silicon carrying v9-era tokens whose
+#   armv9x directory is unseated DESCENDS to this tier when (a)–(c)
+#   hold; it does not fall past it.
+# DOCTRINE: the founder's summary seats this tier with one word —
+#   "Defaults to /system/lib64/armv8x for standard Exynos 1330
+#   execution" — and Amendment I's NO-CLIFF law governs the descent:
+#   an unseated tier directory is a descent of one rung, never a fall
+#   past the ladder. The token pair is the Spec §V's own formula
+#   ({fp, asimd} ⊆ Features): AArch64 mandates both witnesses in its
+#   baseline, so requiring both costs no real part its seat, and the
+#   two-witness rule of §1 is kept whole — testimony (both tokens)
+#   plus installed goods (the directory), or no seat.
+#
+# DERIVATION v1 (2026-12-01, the v1 build — SUPERSEDED, standing here
+#   marked, not erased): the gate required (a) at least one of
+#   {asimd, fp}, (b) NO v9-era token present, and (c) the directory.
+#   Clause (b) was the desk's "honesty clause": v9-flagged silicon
+#   missing its armv9x directory fell to the armeabi floor so the
+#   mis-match stayed visible. The v2 scope found the clause builds
+#   the very cliff the NO-CLIFF law forbids and contradicts the
+#   summary's "Defaults"; it was also never covered by the v1
+#   battery. Struck by derivation v2 above; the founder's pen may
+#   restore it, and the battery now covers the coordinate either way.
 ################################################################################
 if [ -z "$TIER_NAME" ]; then
-    BASE_HIT=1
-    note_token "asimd" && BASE_HIT=0
-    note_token "fp"    && BASE_HIT=0
-    GATE_DIR=0; note_dir "/system/lib64/armv8x" || GATE_DIR=1
-    if [ "$BASE_HIT" -eq 0 ] && [ "$V9_ANY" -eq 1 ] && [ "$GATE_DIR" -eq 0 ]; then
+    # MECHANISM: both baseline tokens are ALWAYS weighed and ledgered
+    #   (the §1 pattern): each verdict captured separately, the
+    #   conjunction taken over the captures — never shell `&&`, which
+    #   would short-circuit the second weighing out of the evidence.
+    BASE_FP=0;    note_token "fp"    || BASE_FP=1
+    BASE_ASIMD=0; note_token "asimd" || BASE_ASIMD=1
+    GATE_DIR=0;   note_dir "/system/lib64/armv8x" || GATE_DIR=1
+    if [ "$BASE_FP" -eq 0 ] && [ "$BASE_ASIMD" -eq 0 ] && [ "$GATE_DIR" -eq 0 ]; then
         TIER_NAME="ARMv8X"
         TIER_LIB="/system/lib64/armv8x"
     fi

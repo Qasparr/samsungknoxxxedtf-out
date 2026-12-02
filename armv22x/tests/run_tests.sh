@@ -125,6 +125,33 @@ else
     report FAIL "case 8: ladder order (got: $ORDER)"
 fi
 
+# --- Cases 9–11: the v2 build (2026-12-01) — the Tier 3 flag coordinate ------
+# DOCTRINE: these cases exist because the v1 battery never weighed the
+#   coordinate the v2 scope flagged: v9-flagged silicon whose armv9x
+#   directory is unseated. Derivation v1's honesty clause dropped it to
+#   the floor untested; derivation v2 seats it one rung down, under the
+#   founder's "Defaults" wording and the NO-CLIFF law. The battery now
+#   proves the seat, the further descent, and the baseline's pair.
+
+# --- Case 9: v9 flags + armv9x dir MISSING + armv8x dir present -> ARMv8X ----
+# MECHANISM: cpuinfo-v9 carries sve2/bf16/i8mm; root-v9-fall seats ONLY
+#   armv8x. Tier 2 misses on its directory; Tier 3 (v2) binds.
+run_selector "$FIX/cpuinfo-v9.txt" "$FIX/root-v9-fall"
+expect_tier "case 9: v9 flags, armv9x unseated, armv8x seated -> ARMv8X (one-rung descent)" "ARMv8X" "/system/lib64/armv8x"
+
+# --- Case 10: v9 flags + NO lib dirs at all -> armeabi floor ------------------
+# DOCTRINE: descent continues past every unseated directory to the
+#   floor; totality holds even for v9 testimony with no goods behind it.
+run_selector "$FIX/cpuinfo-v9.txt" "$FIX/root-bare"
+expect_tier "case 10: v9 flags, no dirs -> armeabi floor" "armeabi" "/system/lib/armeabi"
+
+# --- Case 11: fp WITHOUT asimd + armv8x dir -> floor (baseline is a pair) -----
+# DOCTRINE: derivation v2 seats the Spec §V formula {fp, asimd} ⊆
+#   Features — both witnesses, as §1's two-witness rule requires. One
+#   witness alone seats nothing above the floor.
+run_selector "$FIX/cpuinfo-fp-only.txt" "$FIX/root-v8"
+expect_tier "case 11: fp only, no asimd, armv8x seated -> armeabi (baseline pair required)" "armeabi" "/system/lib/armeabi"
+
 # --- Total ---------------------------------------------------------------------
 TOTAL=$((PASS_COUNT + FAIL_COUNT))
 printf 'TOTAL: %d/%d passed, %d failed\n' "$PASS_COUNT" "$TOTAL" "$FAIL_COUNT"
