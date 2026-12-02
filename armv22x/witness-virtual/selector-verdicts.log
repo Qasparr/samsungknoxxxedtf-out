@@ -1,0 +1,200 @@
+=== VIRTUAL WITNESS: GUEST BOOTED ===
+--- uname (guest) ---
+Linux (none) 6.1.0-50-arm64 #1 SMP Debian 6.1.176-1 (2026-07-02) aarch64 GNU/Linux
+--- /proc/cpuinfo (entire, as presented by the virtual device) ---
+processor	: 0
+BogoMIPS	: 125.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm ssbs sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 svesm4 flagm2 frint svei8mm svef32mm svef64mm svebf16 i8mm bf16 dgh rng bti
+CPU implementer	: 0x00
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0x051
+CPU revision	: 0
+
+--- end /proc/cpuinfo ---
+--- virtio transport and drivers: loaded from the matched kernel modules ---
+(virtio core and virtio_ring are built into this kernel; the transport
+ and device drivers are modules, carried in this initramfs from the
+ same kernel build, 6.1.0-50-arm64)
+insmod virtio_mmio.ko: OK
+insmod failover.ko: OK
+insmod net_failover.ko: OK
+insmod virtio_net.ko: OK
+insmod virtio-rng.ko: OK
+[   10.989687] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[   11.018138] virtio_blk virtio0: [vda] 32768 512-byte logical blocks (16.8 MB/16.0 MiB)
+insmod virtio_blk.ko: OK
+--- virtio bus, as the guest sees it ---
+device: /sys/bus/virtio/devices/virtio0
+  vendor: 0x554d4551 device-id: 0x0002
+  driver: virtio_blk
+device: /sys/bus/virtio/devices/virtio1
+  vendor: 0x554d4551 device-id: 0x0001
+  driver: virtio_net
+device: /sys/bus/virtio/devices/virtio2
+  vendor: 0x554d4551 device-id: 0x0004
+  driver: virtio_rng
+--- block devices (guest) ---
+vda
+--- network interfaces (guest) ---
+eth0  lo
+1: lo: <LOOPBACK> mtu 65536 qdisc noop qlen 1000
+2: eth0: <BROADCAST,MULTICAST> mtu 1500 qdisc noop qlen 1000
+--- selector under test ---
+path: /witness/init.lex_abi.sh (byte-identical copy of the sealed selector)
+6a22873072e28081c2cf94e13a9582d8b425b69d2b70cbc7eab76858c460216b  /witness/init.lex_abi.sh
+environment for seating runs: LEX_ABI_CPUINFO, LEX_ABI_ROOT, LEX_ABI_NO_FLOOR all UNSET (selector defaults: /proc/cpuinfo, root /)
+=== WITNESS RUN: A: full tree (armv22x + armv9x + armv8x seated) ===
+--- /system tree for this run (guest's real /) ---
+/system:
+total 0
+drwxr-xr-x    3 0        0               60 Dec  2 02:44 .
+drwxrwxrwt   11 0        0              240 Jan  1  1970 ..
+drwxr-xr-x    5 0        0              100 Dec  2 02:44 lib64
+
+/system/lib64:
+total 0
+drwxr-xr-x    5 0        0              100 Dec  2 02:44 .
+drwxr-xr-x    3 0        0               60 Dec  2 02:44 ..
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 armv22x
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 armv8x
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 armv9x
+
+/system/lib64/armv22x:
+total 0
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 .
+drwxr-xr-x    5 0        0              100 Dec  2 02:44 ..
+
+/system/lib64/armv8x:
+total 0
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 .
+drwxr-xr-x    5 0        0              100 Dec  2 02:44 ..
+
+/system/lib64/armv9x:
+total 0
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 .
+drwxr-xr-x    5 0        0              100 Dec  2 02:44 ..
+--- selector output ---
+TIER=ARMv22X
+LIB_PATH=/system/lib64/armv22x
+EVIDENCE: cpuinfo source: /proc/cpuinfo (readable)
+EVIDENCE: cpuinfo token 'asimd': present
+EVIDENCE: dir '/system/lib64/armv22x': exists
+SELECTOR_EXIT=0
+=== END WITNESS RUN: A: full tree (armv22x + armv9x + armv8x seated) ===
+=== WITNESS RUN: B: armv22x unseated (armv9x + armv8x seated) ===
+--- /system tree for this run (guest's real /) ---
+/system:
+total 0
+drwxr-xr-x    3 0        0               60 Dec  2 02:44 .
+drwxrwxrwt   11 0        0              240 Jan  1  1970 ..
+drwxr-xr-x    4 0        0               80 Dec  2 02:44 lib64
+
+/system/lib64:
+total 0
+drwxr-xr-x    4 0        0               80 Dec  2 02:44 .
+drwxr-xr-x    3 0        0               60 Dec  2 02:44 ..
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 armv8x
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 armv9x
+
+/system/lib64/armv8x:
+total 0
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 .
+drwxr-xr-x    4 0        0               80 Dec  2 02:44 ..
+
+/system/lib64/armv9x:
+total 0
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 .
+drwxr-xr-x    4 0        0               80 Dec  2 02:44 ..
+--- selector output ---
+TIER=ARMv9X
+LIB_PATH=/system/lib64/armv9x
+EVIDENCE: cpuinfo source: /proc/cpuinfo (readable)
+EVIDENCE: cpuinfo token 'asimd': present
+EVIDENCE: dir '/system/lib64/armv22x': missing
+EVIDENCE: cpuinfo token 'sve2': present
+EVIDENCE: cpuinfo token 'i8mm': present
+EVIDENCE: cpuinfo token 'bf16': present
+EVIDENCE: cpuinfo token 'sme': absent
+EVIDENCE: dir '/system/lib64/armv9x': exists
+SELECTOR_EXIT=0
+=== END WITNESS RUN: B: armv22x unseated (armv9x + armv8x seated) ===
+=== WITNESS RUN: C: armv9x unseated (armv8x only) - the Tier 3 coordinate ===
+--- /system tree for this run (guest's real /) ---
+/system:
+total 0
+drwxr-xr-x    3 0        0               60 Dec  2 02:44 .
+drwxrwxrwt   11 0        0              240 Jan  1  1970 ..
+drwxr-xr-x    3 0        0               60 Dec  2 02:44 lib64
+
+/system/lib64:
+total 0
+drwxr-xr-x    3 0        0               60 Dec  2 02:44 .
+drwxr-xr-x    3 0        0               60 Dec  2 02:44 ..
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 armv8x
+
+/system/lib64/armv8x:
+total 0
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 .
+drwxr-xr-x    3 0        0               60 Dec  2 02:44 ..
+--- selector output ---
+TIER=ARMv8X
+LIB_PATH=/system/lib64/armv8x
+EVIDENCE: cpuinfo source: /proc/cpuinfo (readable)
+EVIDENCE: cpuinfo token 'asimd': present
+EVIDENCE: dir '/system/lib64/armv22x': missing
+EVIDENCE: cpuinfo token 'sve2': present
+EVIDENCE: cpuinfo token 'i8mm': present
+EVIDENCE: cpuinfo token 'bf16': present
+EVIDENCE: cpuinfo token 'sme': absent
+EVIDENCE: dir '/system/lib64/armv9x': missing
+EVIDENCE: cpuinfo token 'fp': present
+EVIDENCE: cpuinfo token 'asimd': present
+EVIDENCE: dir '/system/lib64/armv8x': exists
+SELECTOR_EXIT=0
+=== END WITNESS RUN: C: armv9x unseated (armv8x only) - the Tier 3 coordinate ===
+=== WITNESS RUN: D: no tier directories (floor) ===
+--- /system tree for this run (guest's real /) ---
+/system:
+total 0
+drwxr-xr-x    3 0        0               60 Dec  2 02:44 .
+drwxrwxrwt   11 0        0              240 Jan  1  1970 ..
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 lib64
+
+/system/lib64:
+total 0
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 .
+drwxr-xr-x    3 0        0               60 Dec  2 02:44 ..
+--- selector output ---
+TIER=armeabi
+LIB_PATH=/system/lib/armeabi
+EVIDENCE: cpuinfo source: /proc/cpuinfo (readable)
+EVIDENCE: cpuinfo token 'asimd': present
+EVIDENCE: dir '/system/lib64/armv22x': missing
+EVIDENCE: cpuinfo token 'sve2': present
+EVIDENCE: cpuinfo token 'i8mm': present
+EVIDENCE: cpuinfo token 'bf16': present
+EVIDENCE: cpuinfo token 'sme': absent
+EVIDENCE: dir '/system/lib64/armv9x': missing
+EVIDENCE: cpuinfo token 'fp': present
+EVIDENCE: cpuinfo token 'asimd': present
+EVIDENCE: dir '/system/lib64/armv8x': missing
+EVIDENCE: floor 'armeabi': seated unconditionally (no token or dir gate)
+SELECTOR_EXIT=0
+=== END WITNESS RUN: D: no tier directories (floor) ===
+=== WITNESS RUN: E: refusal (test hook LEX_ABI_NO_FLOOR=1, bare tree) ===
+EVIDENCE: cpuinfo source: /proc/cpuinfo (readable)
+EVIDENCE: cpuinfo token 'asimd': present
+EVIDENCE: dir '/system/lib64/armv22x': missing
+EVIDENCE: cpuinfo token 'sve2': present
+EVIDENCE: cpuinfo token 'i8mm': present
+EVIDENCE: cpuinfo token 'bf16': present
+EVIDENCE: cpuinfo token 'sme': absent
+EVIDENCE: dir '/system/lib64/armv9x': missing
+EVIDENCE: cpuinfo token 'fp': present
+EVIDENCE: cpuinfo token 'asimd': present
+EVIDENCE: dir '/system/lib64/armv8x': missing
+REFUSAL: NO TIER FITS — ladder exhausted
+SELECTOR_EXIT=1
+=== END WITNESS RUN: E ===
+=== VIRTUAL WITNESS: COMPLETE ===

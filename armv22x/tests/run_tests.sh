@@ -152,6 +152,63 @@ expect_tier "case 10: v9 flags, no dirs -> armeabi floor" "armeabi" "/system/lib
 run_selector "$FIX/cpuinfo-fp-only.txt" "$FIX/root-v8"
 expect_tier "case 11: fp only, no asimd, armv8x seated -> armeabi (baseline pair required)" "armeabi" "/system/lib/armeabi"
 
+# --- Cases 12–14: the VIRTUAL WITNESS (2026-12-01, the founder's road) -------
+# DOCTRINE: these cases weigh the CAPTURED TESTIMONY of a live virtual
+#   device, not a hand-written fixture. cpuinfo-virtual.txt is the
+#   /proc/cpuinfo of the QEMU virt guest of the Virtual Witness build,
+#   cut unedited from its serial log (seat: ../witness-virtual/); the
+#   root-virtual-* trees reconstruct, directory for directory, the
+#   /system/lib64 trees that guest built in its own root and was judged
+#   against at the selector's defaults (runs A–C of the witness). The
+#   guest's own verdicts and these must agree tier for tier — if they
+#   ever part, either the capture or the selector has drifted, and the
+#   battery turns red at the coordinate. The founder's ruling of
+#   2026-12-01 21:43 EST governs the standing of this testimony:
+#   "cross platform is cross platform."
+
+# --- Case 12: virtual testimony + full tree -> ARMv22X (guest run A) --------
+run_selector "$FIX/cpuinfo-virtual.txt" "$FIX/root-virtual-full"
+expect_tier "case 12: virtual witness, full tree -> ARMv22X (guest run A)" "ARMv22X" "/system/lib64/armv22x"
+
+# --- Case 13: virtual testimony + armv22x unseated -> ARMv9X (guest run B) --
+run_selector "$FIX/cpuinfo-virtual.txt" "$FIX/root-virtual-nov22x"
+expect_tier "case 13: virtual witness, armv22x unseated -> ARMv9X (guest run B)" "ARMv9X" "/system/lib64/armv9x"
+
+# --- Case 14: virtual testimony + armv9x unseated -> ARMv8X (guest run C) ---
+# DOCTRINE: the Tier 3 coordinate, now weighed on presented v9 testimony
+#   captured from a running device, not on a composed fixture: the
+#   one-rung descent of derivation v2, witnessed.
+run_selector "$FIX/cpuinfo-virtual.txt" "$FIX/root-virtual-v8only"
+expect_tier "case 14: virtual witness, armv9x unseated -> ARMv8X (guest run C, the Tier 3 coordinate)" "ARMv8X" "/system/lib64/armv8x"
+
+# --- Case 15: witness fallback sourcing (the founder's fallback ruling) -----
+# DOCTRINE: the founder's ruling, 2026-12-01 21:45 EST, verbatim:
+#   "Pricisely and it should fallback to either one if needed to."
+#   The witness apparatus therefore sources its testimony from EITHER
+#   presentation: a seated PHYSICAL capture (fixtures/cpuinfo-physical.txt)
+#   supplies the testimony when one is seated; otherwise the VIRTUAL
+#   capture supplies it — and the rule runs in the other direction on the
+#   same terms, either presentation, whichever is in hand. Under his
+#   ruling of 21:43 EST the fallback crosses no boundary of kind:
+#   "cross platform is cross platform." The resolver prints its choice as
+#   a WITNESS-SOURCE line, so no run's testimony is ever anonymous.
+# MECHANISM: witness_cpuinfo resolves the path; today's seats hold only
+#   the virtual capture, so the fallback lands there and the case pins
+#   the mechanism at today's coordinate (full tree -> ARMv22X). When a
+#   physical capture is seated, this same case weighs it instead, and
+#   its expectation is re-pinned by whoever seats it, in the open.
+witness_cpuinfo() {
+    if [ -f "$FIX/cpuinfo-physical.txt" ]; then
+        printf '%s\n' "$FIX/cpuinfo-physical.txt"
+    else
+        printf '%s\n' "$FIX/cpuinfo-virtual.txt"
+    fi
+}
+WITNESS_CPUINFO="$(witness_cpuinfo)"
+printf 'WITNESS-SOURCE: %s\n' "$WITNESS_CPUINFO"
+run_selector "$WITNESS_CPUINFO" "$FIX/root-virtual-full"
+expect_tier "case 15: witness fallback sourcing (physical if seated, else virtual) -> ARMv22X on the full tree" "ARMv22X" "/system/lib64/armv22x"
+
 # --- Total ---------------------------------------------------------------------
 TOTAL=$((PASS_COUNT + FAIL_COUNT))
 printf 'TOTAL: %d/%d passed, %d failed\n' "$PASS_COUNT" "$TOTAL" "$FAIL_COUNT"

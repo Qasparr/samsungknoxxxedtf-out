@@ -1,0 +1,55 @@
+--- /system tree for this run (guest's real /) ---
+/system:
+total 0
+drwxr-xr-x    3 0        0               60 Dec  2 02:44 .
+drwxrwxrwt   11 0        0              240 Jan  1  1970 ..
+drwxr-xr-x    5 0        0              100 Dec  2 02:44 lib64
+
+/system/lib64:
+total 0
+drwxr-xr-x    5 0        0              100 Dec  2 02:44 .
+drwxr-xr-x    3 0        0               60 Dec  2 02:44 ..
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 armv22x
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 armv8x
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 armv9x
+
+/system/lib64/armv22x:
+total 0
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 .
+drwxr-xr-x    5 0        0              100 Dec  2 02:44 ..
+
+/system/lib64/armv8x:
+total 0
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 .
+drwxr-xr-x    5 0        0              100 Dec  2 02:44 ..
+
+/system/lib64/armv9x:
+total 0
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 .
+drwxr-xr-x    5 0        0              100 Dec  2 02:44 ..
+--- selector output ---
+=== END WITNESS RUN: A: full tree (armv22x + armv9x + armv8x seated) ===
+=== WITNESS RUN: B: armv22x unseated (armv9x + armv8x seated) ===
+--- /system tree for this run (guest's real /) ---
+/system:
+total 0
+drwxr-xr-x    3 0        0               60 Dec  2 02:44 .
+drwxrwxrwt   11 0        0              240 Jan  1  1970 ..
+drwxr-xr-x    4 0        0               80 Dec  2 02:44 lib64
+
+/system/lib64:
+total 0
+drwxr-xr-x    4 0        0               80 Dec  2 02:44 .
+drwxr-xr-x    3 0        0               60 Dec  2 02:44 ..
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 armv8x
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 armv9x
+
+/system/lib64/armv8x:
+total 0
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 .
+drwxr-xr-x    4 0        0               80 Dec  2 02:44 ..
+
+/system/lib64/armv9x:
+total 0
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 .
+drwxr-xr-x    4 0        0               80 Dec  2 02:44 ..

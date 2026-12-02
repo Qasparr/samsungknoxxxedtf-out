@@ -1,0 +1,437 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x000f0510]
+[    0.000000] Linux version 6.1.0-50-arm64 (debian-kernel@lists.debian.org) (gcc-12 (Debian 12.2.0-14+deb12u1) 12.2.0, GNU ld (GNU Binutils for Debian) 2.40) #1 SMP Debian 6.1.176-1 (2026-07-02)
+[    0.000000] random: crng init done
+[    0.000000] Machine model: linux,dummy-virt
+[    0.000000] efi: UEFI not found.
+[    0.000000] NUMA: No NUMA configuration found
+[    0.000000] NUMA: Faking a node at [mem 0x0000000040000000-0x000000004fffffff]
+[    0.000000] NUMA: NODE_DATA [mem 0x4ff70380-0x4ff72fff]
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x000000004fffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x000000004fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000004fffffff]
+[    0.000000] cma: Reserved 64 MiB at 0x000000004ba00000
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] percpu: Embedded 31 pages/cpu s87208 r8192 d31576 u126976
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: detected: Address authentication (architected QARMA5 algorithm)
+[    0.000000] CPU features: detected: Hardware dirty bit management
+[    0.000000] CPU features: detected: Spectre-v4
+[    0.000000] CPU features: detected: Spectre-BHB
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 64512
+[    0.000000] Policy zone: DMA
+[    0.000000] Kernel command line: console=ttyAMA0 panic=-1 rdinit=/init
+[    0.000000] Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.000000] Memory: 98324K/262144K available (13248K kernel code, 2806K rwdata, 9504K rodata, 6464K init, 627K bss, 41764K reserved, 65536K cma-reserved)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] ftrace: allocating 44174 entries in 173 pages
+[    0.000000] ftrace: allocated 173 pages with 5 groups
+[    0.000000] trace event string verifier disabled
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=1.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] arch_timer: cp15 timer(s) running at 62.50MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+[    0.000112] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[    0.025197] Console: colour dummy device 80x25
+[    0.034790] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[    0.036273] pid_max: default: 32768 minimum: 301
+[    0.040426] LSM: Security Framework initializing
+[    0.043767] landlock: Up and running.
+[    0.043852] Yama: disabled by default; enable with sysctl kernel.yama.*
+[    0.054404] AppArmor: AppArmor initialized
+[    0.054609] TOMOYO Linux initialized
+[    0.055625] LSM support for eBPF active
+[    0.060790] Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.061006] Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.161934] cblist_init_generic: Setting adjustable number of callback queues.
+[    0.162057] cblist_init_generic: Setting shift to 0 and lim to 1.
+[    0.164439] cblist_init_generic: Setting adjustable number of callback queues.
+[    0.164519] cblist_init_generic: Setting shift to 0 and lim to 1.
+[    0.170627] rcu: Hierarchical SRCU implementation.
+[    0.170733] rcu: 	Max phase no-delay instances is 1000.
+[    0.218317] EFI services will not be available.
+[    0.226749] smp: Bringing up secondary CPUs ...
+[    0.227007] smp: Brought up 1 node, 1 CPU
+[    0.227134] SMP: Total of 1 processors activated.
+[    0.227499] CPU features: detected: Branch Target Identification
+[    0.227628] CPU features: detected: 32-bit EL0 Support
+[    0.227708] CPU features: detected: 32-bit EL1 Support
+[    0.227785] CPU features: detected: ARMv8.4 Translation Table Level
+[    0.227886] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.228008] CPU features: detected: Common not Private translations
+[    0.228084] CPU features: detected: CRC32 instructions
+[    0.228161] CPU features: detected: Data cache clean to Point of Deep Persistence
+[    0.228251] CPU features: detected: Data cache clean to Point of Persistence
+[    0.228327] CPU features: detected: E0PD
+[    0.228436] CPU features: detected: Enhanced Privileged Access Never
+[    0.228619] CPU features: detected: Generic authentication (architected QARMA5 algorithm)
+[    0.228708] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.228783] CPU features: detected: LSE atomic instructions
+[    0.228860] CPU features: detected: Privileged Access Never
+[    0.228937] CPU features: detected: RAS Extension Support
+[    0.229012] CPU features: detected: Random Number Generator
+[    0.229088] CPU features: detected: Speculation barrier (SB)
+[    0.229164] CPU features: detected: Stage-2 Force Write-Back
+[    0.229252] CPU features: detected: Trap EL0 IMPLEMENTATION DEFINED functionality
+[    0.229328] CPU features: detected: TLB range maintenance instructions
+[    0.229504] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.229582] CPU features: detected: Scalable Vector Extension
+[    0.253587] SVE: maximum available vector length 256 bytes per vector
+[    0.256729] SVE: default vector length 64 bytes per vector
+[    0.261071] CPU: All CPU(s) started at EL1
+[    0.261558] alternatives: applying system-wide alternatives
+[    0.581609] node 0 deferred pages initialised in 32ms
+[    0.633082] devtmpfs: initialized
+[    0.733278] Registered cp15_barrier emulation handler
+[    0.733550] Registered setend emulation handler
+[    0.741087] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.742196] futex hash table entries: 256 (order: 2, 16384 bytes, linear)
+[    0.780506] pinctrl core: initialized pinctrl subsystem
+[    0.822893] DMI not present or invalid.
+[    0.843499] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.880378] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
+[    0.882706] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.884568] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.885539] audit: initializing netlink subsys (disabled)
+[    0.895792] audit: type=2000 audit(0.564:1): state=initialized audit_enabled=0 res=1
+[    0.925362] thermal_sys: Registered thermal governor 'fair_share'
+[    0.925546] thermal_sys: Registered thermal governor 'bang_bang'
+[    0.925636] thermal_sys: Registered thermal governor 'step_wise'
+[    0.925718] thermal_sys: Registered thermal governor 'user_space'
+[    0.925801] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.927064] cpuidle: using governor ladder
+[    0.927717] cpuidle: using governor menu
+[    0.931040] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.935486] ASID allocator initialised with 65536 entries
+[    0.945933] Serial: AMBA PL011 UART driver
+[    1.167471] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+[    1.254002] printk: console [ttyAMA0] enabled
+[    1.294690] KASLR enabled
+[    1.507497] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    1.508402] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    1.509138] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    1.510102] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    1.510828] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    1.511558] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    1.512268] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    1.513089] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    1.597509] ACPI: Interpreter disabled.
+[    1.611300] iommu: Default domain type: Translated 
+[    1.611991] iommu: DMA domain TLB invalidation policy: strict mode 
+[    1.616747] pps_core: LinuxPPS API ver. 1 registered
+[    1.617624] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    1.619319] PTP clock support registered
+[    1.620689] EDAC MC: Ver: 3.0.0
+[    1.688889] NetLabel: Initializing
+[    1.689498] NetLabel:  domain hash size = 128
+[    1.690025] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    1.693840] NetLabel:  unlabeled traffic allowed by default
+[    1.697672] vgaarb: loaded
+[    1.708049] clocksource: Switched to clocksource arch_sys_counter
+[    1.741033] VFS: Disk quotas dquot_6.6.0
+[    1.742518] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    1.790824] AppArmor: AppArmor Filesystem Enabled
+[    1.800974] pnp: PnP ACPI: disabled
+[    2.134893] NET: Registered PF_INET protocol family
+[    2.144893] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    2.175867] tcp_listen_portaddr_hash hash table entries: 256 (order: 0, 4096 bytes, linear)
+[    2.177439] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    2.178485] TCP established hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    2.187956] TCP bind hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[    2.189065] TCP: Hash tables configured (established 2048 bind 2048)
+[    2.197644] MPTCP token hash table entries: 256 (order: 1, 6144 bytes, linear)
+[    2.199256] UDP hash table entries: 256 (order: 1, 8192 bytes, linear)
+[    2.209408] UDP-Lite hash table entries: 256 (order: 1, 8192 bytes, linear)
+[    2.214258] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    2.224114] NET: Registered PF_XDP protocol family
+[    2.225035] PCI: CLS 0 bytes, default 64
+[    2.254518] Trying to unpack rootfs image as initramfs...
+[    2.284596] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 counters available
+[    2.288190] kvm [1]: HYP mode not available
+[    3.262272] Freeing initrd memory: 2664K
+[    3.895097] Initialise system trusted keyrings
+[    3.902577] Key type blacklist registered
+[    3.913367] workingset: timestamp_bits=42 max_order=16 bucket_order=0
+[    4.129587] zbud: loaded
+[    4.154249] integrity: Platform Keyring initialized
+[    4.155887] integrity: Machine keyring initialized
+[    4.156526] Key type asymmetric registered
+[    4.157133] Asymmetric key parser 'x509' registered
+[    4.245623] alg: self-tests for CTR-KDF (hmac(sha256)) passed
+[    4.248229] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 247)
+[    4.253879] io scheduler mq-deadline registered
+[    4.430110] pl061_gpio 9030000.pl061: PL061 GPIO chip registered
+[    4.445647] shpchp: Standard Hot Plug PCI Controller Driver version: 0.4
+[    4.456468] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
+[    4.458783] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
+[    4.461070] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
+[    4.462458] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
+[    4.464697] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[    4.466822] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[    4.473486] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
+[    4.474813] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    4.475915] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    4.476762] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
+[    4.477605] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
+[    4.481800] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000
+[    4.706614] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    4.757198] Serial: AMBA driver
+[    4.758332] SuperH (H)SCI(F) driver initialized
+[    4.771417] msm_serial: driver initialized
+[    4.814925] mousedev: PS/2 mouse device common for all mice
+[    4.841077] rtc-pl031 9010000.pl031: registered as rtc0
+[    4.843016] rtc-pl031 9010000.pl031: setting system clock to 2026-12-02T02:44:19 UTC (1796179459)
+[    4.882555] ledtrig-cpu: registered to indicate activity on CPUs
+[    5.732454] NET: Registered PF_INET6 protocol family
+[    5.797849] Segment Routing with IPv6
+[    5.799272] In-situ OAM (IOAM) with IPv6
+[    5.802909] mip6: Mobile IPv6
+[    5.804803] NET: Registered PF_PACKET protocol family
+[    5.808554] mpls_gso: MPLS GSO support
+[    5.823130] registered taskstats version 1
+[    5.825054] Loading compiled-in X.509 certificates
+[    6.511252] Loaded X.509 cert 'Build time autogenerated kernel key: e15d7c2f27e6115d3eddefe889ed9204ab4c8f27'
+[    6.538348] zswap: loaded using pool lzo/zbud
+[    6.558687] Key type .fscrypt registered
+[    6.559297] Key type fscrypt-provisioning registered
+[    6.641817] Key type encrypted registered
+[    6.642720] AppArmor: AppArmor sha1 policy hashing enabled
+[    6.645572] ima: No TPM chip found, activating TPM-bypass!
+[    6.646369] ima: Allocated hash algorithm: sha256
+[    6.652302] ima: No architecture policies found
+[    6.654951] evm: Initialising EVM extended attributes:
+[    6.655976] evm: security.selinux
+[    6.656485] evm: security.SMACK64 (disabled)
+[    6.656998] evm: security.SMACK64EXEC (disabled)
+[    6.657565] evm: security.SMACK64TRANSMUTE (disabled)
+[    6.658140] evm: security.SMACK64MMAP (disabled)
+[    6.658698] evm: security.apparmor
+[    6.659134] evm: security.ima
+[    6.659859] evm: security.capability
+[    6.660382] evm: HMAC attrs: 0x1
+[    9.369324] clk: Disabling unused clocks
+[    9.381801] uart-pl011 9000000.pl011: no DMA platform data
+[    9.516712] Freeing unused kernel memory: 6464K
+[    9.738757] Checked W+X mappings: passed, no W+X pages found
+[    9.740813] Run /init as init process
+=== VIRTUAL WITNESS: GUEST BOOTED ===
+--- uname (guest) ---
+Linux (none) 6.1.0-50-arm64 #1 SMP Debian 6.1.176-1 (2026-07-02) aarch64 GNU/Linux
+--- /proc/cpuinfo (entire, as presented by the virtual device) ---
+processor	: 0
+BogoMIPS	: 125.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm ssbs sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 svesm4 flagm2 frint svei8mm svef32mm svef64mm svebf16 i8mm bf16 dgh rng bti
+CPU implementer	: 0x00
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0x051
+CPU revision	: 0
+
+--- end /proc/cpuinfo ---
+--- virtio transport and drivers: loaded from the matched kernel modules ---
+(virtio core and virtio_ring are built into this kernel; the transport
+ and device drivers are modules, carried in this initramfs from the
+ same kernel build, 6.1.0-50-arm64)
+insmod virtio_mmio.ko: OK
+insmod failover.ko: OK
+insmod net_failover.ko: OK
+insmod virtio_net.ko: OK
+insmod virtio-rng.ko: OK
+[   10.989687] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[   11.018138] virtio_blk virtio0: [vda] 32768 512-byte logical blocks (16.8 MB/16.0 MiB)
+insmod virtio_blk.ko: OK
+--- virtio bus, as the guest sees it ---
+device: /sys/bus/virtio/devices/virtio0
+  vendor: 0x554d4551 device-id: 0x0002
+  driver: virtio_blk
+device: /sys/bus/virtio/devices/virtio1
+  vendor: 0x554d4551 device-id: 0x0001
+  driver: virtio_net
+device: /sys/bus/virtio/devices/virtio2
+  vendor: 0x554d4551 device-id: 0x0004
+  driver: virtio_rng
+--- block devices (guest) ---
+vda
+--- network interfaces (guest) ---
+eth0  lo
+1: lo: <LOOPBACK> mtu 65536 qdisc noop qlen 1000
+2: eth0: <BROADCAST,MULTICAST> mtu 1500 qdisc noop qlen 1000
+--- selector under test ---
+path: /witness/init.lex_abi.sh (byte-identical copy of the sealed selector)
+6a22873072e28081c2cf94e13a9582d8b425b69d2b70cbc7eab76858c460216b  /witness/init.lex_abi.sh
+environment for seating runs: LEX_ABI_CPUINFO, LEX_ABI_ROOT, LEX_ABI_NO_FLOOR all UNSET (selector defaults: /proc/cpuinfo, root /)
+=== WITNESS RUN: A: full tree (armv22x + armv9x + armv8x seated) ===
+--- /system tree for this run (guest's real /) ---
+/system:
+total 0
+drwxr-xr-x    3 0        0               60 Dec  2 02:44 .
+drwxrwxrwt   11 0        0              240 Jan  1  1970 ..
+drwxr-xr-x    5 0        0              100 Dec  2 02:44 lib64
+
+/system/lib64:
+total 0
+drwxr-xr-x    5 0        0              100 Dec  2 02:44 .
+drwxr-xr-x    3 0        0               60 Dec  2 02:44 ..
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 armv22x
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 armv8x
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 armv9x
+
+/system/lib64/armv22x:
+total 0
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 .
+drwxr-xr-x    5 0        0              100 Dec  2 02:44 ..
+
+/system/lib64/armv8x:
+total 0
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 .
+drwxr-xr-x    5 0        0              100 Dec  2 02:44 ..
+
+/system/lib64/armv9x:
+total 0
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 .
+drwxr-xr-x    5 0        0              100 Dec  2 02:44 ..
+--- selector output ---
+TIER=ARMv22X
+LIB_PATH=/system/lib64/armv22x
+EVIDENCE: cpuinfo source: /proc/cpuinfo (readable)
+EVIDENCE: cpuinfo token 'asimd': present
+EVIDENCE: dir '/system/lib64/armv22x': exists
+SELECTOR_EXIT=0
+=== END WITNESS RUN: A: full tree (armv22x + armv9x + armv8x seated) ===
+=== WITNESS RUN: B: armv22x unseated (armv9x + armv8x seated) ===
+--- /system tree for this run (guest's real /) ---
+/system:
+total 0
+drwxr-xr-x    3 0        0               60 Dec  2 02:44 .
+drwxrwxrwt   11 0        0              240 Jan  1  1970 ..
+drwxr-xr-x    4 0        0               80 Dec  2 02:44 lib64
+
+/system/lib64:
+total 0
+drwxr-xr-x    4 0        0               80 Dec  2 02:44 .
+drwxr-xr-x    3 0        0               60 Dec  2 02:44 ..
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 armv8x
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 armv9x
+
+/system/lib64/armv8x:
+total 0
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 .
+drwxr-xr-x    4 0        0               80 Dec  2 02:44 ..
+
+/system/lib64/armv9x:
+total 0
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 .
+drwxr-xr-x    4 0        0               80 Dec  2 02:44 ..
+--- selector output ---
+TIER=ARMv9X
+LIB_PATH=/system/lib64/armv9x
+EVIDENCE: cpuinfo source: /proc/cpuinfo (readable)
+EVIDENCE: cpuinfo token 'asimd': present
+EVIDENCE: dir '/system/lib64/armv22x': missing
+EVIDENCE: cpuinfo token 'sve2': present
+EVIDENCE: cpuinfo token 'i8mm': present
+EVIDENCE: cpuinfo token 'bf16': present
+EVIDENCE: cpuinfo token 'sme': absent
+EVIDENCE: dir '/system/lib64/armv9x': exists
+SELECTOR_EXIT=0
+=== END WITNESS RUN: B: armv22x unseated (armv9x + armv8x seated) ===
+=== WITNESS RUN: C: armv9x unseated (armv8x only) - the Tier 3 coordinate ===
+--- /system tree for this run (guest's real /) ---
+/system:
+total 0
+drwxr-xr-x    3 0        0               60 Dec  2 02:44 .
+drwxrwxrwt   11 0        0              240 Jan  1  1970 ..
+drwxr-xr-x    3 0        0               60 Dec  2 02:44 lib64
+
+/system/lib64:
+total 0
+drwxr-xr-x    3 0        0               60 Dec  2 02:44 .
+drwxr-xr-x    3 0        0               60 Dec  2 02:44 ..
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 armv8x
+
+/system/lib64/armv8x:
+total 0
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 .
+drwxr-xr-x    3 0        0               60 Dec  2 02:44 ..
+--- selector output ---
+TIER=ARMv8X
+LIB_PATH=/system/lib64/armv8x
+EVIDENCE: cpuinfo source: /proc/cpuinfo (readable)
+EVIDENCE: cpuinfo token 'asimd': present
+EVIDENCE: dir '/system/lib64/armv22x': missing
+EVIDENCE: cpuinfo token 'sve2': present
+EVIDENCE: cpuinfo token 'i8mm': present
+EVIDENCE: cpuinfo token 'bf16': present
+EVIDENCE: cpuinfo token 'sme': absent
+EVIDENCE: dir '/system/lib64/armv9x': missing
+EVIDENCE: cpuinfo token 'fp': present
+EVIDENCE: cpuinfo token 'asimd': present
+EVIDENCE: dir '/system/lib64/armv8x': exists
+SELECTOR_EXIT=0
+=== END WITNESS RUN: C: armv9x unseated (armv8x only) - the Tier 3 coordinate ===
+=== WITNESS RUN: D: no tier directories (floor) ===
+--- /system tree for this run (guest's real /) ---
+/system:
+total 0
+drwxr-xr-x    3 0        0               60 Dec  2 02:44 .
+drwxrwxrwt   11 0        0              240 Jan  1  1970 ..
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 lib64
+
+/system/lib64:
+total 0
+drwxr-xr-x    2 0        0               40 Dec  2 02:44 .
+drwxr-xr-x    3 0        0               60 Dec  2 02:44 ..
+--- selector output ---
+TIER=armeabi
+LIB_PATH=/system/lib/armeabi
+EVIDENCE: cpuinfo source: /proc/cpuinfo (readable)
+EVIDENCE: cpuinfo token 'asimd': present
+EVIDENCE: dir '/system/lib64/armv22x': missing
+EVIDENCE: cpuinfo token 'sve2': present
+EVIDENCE: cpuinfo token 'i8mm': present
+EVIDENCE: cpuinfo token 'bf16': present
+EVIDENCE: cpuinfo token 'sme': absent
+EVIDENCE: dir '/system/lib64/armv9x': missing
+EVIDENCE: cpuinfo token 'fp': present
+EVIDENCE: cpuinfo token 'asimd': present
+EVIDENCE: dir '/system/lib64/armv8x': missing
+EVIDENCE: floor 'armeabi': seated unconditionally (no token or dir gate)
+SELECTOR_EXIT=0
+=== END WITNESS RUN: D: no tier directories (floor) ===
+=== WITNESS RUN: E: refusal (test hook LEX_ABI_NO_FLOOR=1, bare tree) ===
+EVIDENCE: cpuinfo source: /proc/cpuinfo (readable)
+EVIDENCE: cpuinfo token 'asimd': present
+EVIDENCE: dir '/system/lib64/armv22x': missing
+EVIDENCE: cpuinfo token 'sve2': present
+EVIDENCE: cpuinfo token 'i8mm': present
+EVIDENCE: cpuinfo token 'bf16': present
+EVIDENCE: cpuinfo token 'sme': absent
+EVIDENCE: dir '/system/lib64/armv9x': missing
+EVIDENCE: cpuinfo token 'fp': present
+EVIDENCE: cpuinfo token 'asimd': present
+EVIDENCE: dir '/system/lib64/armv8x': missing
+REFUSAL: NO TIER FITS — ladder exhausted
+SELECTOR_EXIT=1
+=== END WITNESS RUN: E ===
+=== VIRTUAL WITNESS: COMPLETE ===
+[   17.009477] reboot: Power down

@@ -1,0 +1,40 @@
+VIRTUAL WITNESS — EMULATION CONFIGURATION (as run)
+Host: x86_64, AMD EPYC 9D25 126-Core Processor (host /proc/cpuinfo model name)
+KVM: NONE — /dev/kvm absent in this sandbox; acceleration is QEMU TCG
+     (software emulation) and the record says so wherever the witness is cited.
+Hypervisor: QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18), qemu-system-aarch64
+Machine: virt (ARM Virtual Machine), 1 vCPU, 256 MiB RAM, TCG tb-size=32
+CPU model presented to guest: max (QEMU TCG "max" — the widest feature set
+     this emulator presents, an ARMv9-class feature presentation incl.
+     fp/asimd/sve2-class tokens as the guest's own cpuinfo testifies)
+Guest kernel: Debian GNU/Linux bookworm installer-arm64 netboot kernel
+     (deb.debian.org .../installer-arm64/current/images/netboot/.../linux),
+     ARM64 Image, 32,956,352 bytes, SHA-256 in SHA256SUMS.
+Guest initramfs: house-built (busybox-static 1.36.1 + bash 5.2.21, Ubuntu
+     noble arm64 packages; /init = guest-init.sh in this build record),
+     SHA-256 in SHA256SUMS.
+VirtIO devices attached: virtio-rng-device; virtio-net-device (user-mode
+     backend, id net0); virtio-blk-device (16 MiB blank raw image,
+     witness-blank.raw, id vd0). The guest kernel's virtio core is
+     built-in; the transport (virtio_mmio) and device drivers are modules
+     of the same kernel build (6.1.0-50-arm64), carried in the initramfs
+     and loaded by /init. As run (boot 2, the witness of record), the
+     guest's own sysfs testifies: virtio0 (device-id 0x0002) bound to
+     virtio_blk with /dev/vda live at the configured 16 MiB; virtio1
+     (0x0001) bound to virtio_net with eth0 present; virtio2 (0x0004)
+     bound to virtio_rng. Boot 1 (serial-boot1-no-transport.log, kept in
+     the build record) ran before the modules were carried: its virtio
+     section is empty for exactly that reason, and its ladder verdicts
+     are identical to boot 2's.
+Console: PL011 serial (ttyAMA0), captured entire to serial-full.log.
+Command line (exact):
+qemu-system-aarch64 -machine virt -cpu max -smp 1 -m 256 \
+  -accel tcg,tb-size=32 \
+  -kernel kernel-linux -initrd initrd.gz \
+  -append "console=ttyAMA0 panic=-1 rdinit=/init" \
+  -display none -serial stdio -monitor none \
+  -device virtio-rng-device \
+  -netdev user,id=net0 -device virtio-net-device,netdev=net0 \
+  -drive file=witness-blank.raw,format=raw,if=none,id=vd0 \
+  -device virtio-blk-device,drive=vd0 \
+  -no-reboot
