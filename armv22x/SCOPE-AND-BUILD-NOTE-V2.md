@@ -163,6 +163,16 @@ does not, and must never be scoped to:
   test hook — no production path reaches it, so production behaviour
   and the Spec agree; the sentence and the hook stand as each was
   issued, with this note as their reconciliation.
+- **P5 — The v1 fixture trees were never in git.** Every fixture root
+  (the battery's five, the sim's one) is a tree of *empty* directories,
+  and git tracks no empty directory — so the sealed v1 battery, run
+  from a clean clone, would have failed its seating cases for want of
+  the very directories its fixtures describe. Found at this sitting
+  by `git ls-files`; fixed in v2 by seating a `.keep` placeholder in
+  every fixture leaf (the selector tests `-d` only, so no verdict
+  changes — battery re-run 11/11 after the fix). The v1 record's
+  8/8 stands true of the working tree it was run in; P5 is the
+  clone-coordinate it did not cover.
 - **Resolved by v2 (not a parting any longer):** Spec §V's Tier 3
   token formula `{fp, asimd} ⊆ Features` vs the v1 code's either-one
   test — v2 implements the Spec's formula exactly.
